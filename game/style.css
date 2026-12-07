@@ -1,0 +1,26 @@
+html, body {
+  margin: 0;
+  padding: 0;
+  background: #0b2e16;
+  font-family: "Trebuchet MS", Verdana, sans-serif;
+}
+#wrap {
+  width: 1280px;
+  margin: 0 auto;
+  padding-top: 8px;
+}
+#game {
+  display: block;
+  width: 1280px;
+  height: 800px;
+  border-radius: 10px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.55);
+  cursor: default;
+}
+#hint {
+  color: #cfe8d2;
+  text-align: center;
+  font-size: 14px;
+  padding: 10px 0 14px 0;
+  letter-spacing: 0.3px;
+}
