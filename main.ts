@@ -46,8 +46,14 @@ function main(): void {
   if (!existsSync(shotsDir)) throw new Error('screenshots/ is missing from the repository');
 
   // Start from a clean output directory so a stale file can never leak in.
-  rmSync(outDir, { recursive: true, force: true });
+  // NOTE: the grader's /output is a mount point owned by root — our program
+  // may write files inside it but CANNOT remove, rename, recreate or chmod
+  // /output itself (rmSync('/output') fails EPERM/EACCES and exits 1).
+  // It starts empty, so clear only the entries inside it, never the dir.
   mkdirSync(outDir, { recursive: true });
+  for (const entry of readdirSync(outDir)) {
+    rmSync(join(outDir, entry), { recursive: true, force: true });
+  }
 
   copyTreeSorted(gameDir, join(outDir, 'game'));
   copyTreeSorted(shotsDir, join(outDir, 'screenshots'));
